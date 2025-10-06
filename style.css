@@ -1,0 +1,285 @@
+@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Patrick+Hand&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&display=swap");
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: radial-gradient(
+      circle at 15% 25%,
+      rgba(255, 0, 47, 0.3),
+      transparent 70%
+    ),
+    radial-gradient(circle at 85% 75%, rgba(1, 76, 119, 0.25), transparent 70%),
+    linear-gradient(180deg, #212534 0%, #181a27 50%, #0d0f15 100%);
+}
+
+.title {
+  font-family: "Poppins", sans-serif;
+  font-size: 3rem;
+  color: #bbff00;
+  text-align: center;
+  margin-top: 40px;
+  letter-spacing: 2px;
+  text-shadow: 0 0 10px #bbff00, 0 0 20px #4e00c2;
+  animation: titleFloat 3s ease-in-out infinite,
+    titleGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes titleFloat {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes titleGlow {
+  0% {
+    text-shadow: 0 0 10px #bbff00, 0 0 20px #4e00c2;
+  }
+  100% {
+    text-shadow: 0 0 20px #bbff00, 0 0 40px #4e00c2, 0 0 60px #00ffff;
+  }
+}
+
+.css-logo {
+  font-size: 0.8vmin;
+  width: 30em;
+  position: relative;
+  aspect-ratio: 1;
+  background: #bbff00;
+  border-radius: 0 20% 20% 20%;
+  display: inline-block;
+  z-index: -1;
+}
+
+.css-logo::before {
+  content: "";
+  position: absolute;
+  bottom: 0%;
+  right: 8%;
+  color: #fff;
+  font-size: 15em;
+  font-family: "Bebas Neue", "Roboto Condensed", sans-serif;
+  line-height: 1;
+  scale: 1 0.9;
+}
+
+section {
+  text-align: center;
+  position: relative;
+  animation: floatUpDown 2.5s ease-in-out infinite;
+}
+
+@keyframes floatUpDown {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+section:nth-child(2) {
+  display: none;
+}
+
+section:nth-child(2) .css-logo {
+  background: #000;
+}
+section:nth-child(2) .css-logo::before {
+  color: #fff8;
+}
+
+section:nth-child(2) .css-logo::after {
+  content: "";
+  position: absolute;
+  width: 60%;
+  height: 20%;
+  top: 0;
+  left: 50%;
+  translate: -50% -60%;
+  border-radius: 50% / 100%;
+  box-shadow: inset 2em -1em, inset -2em -1em;
+}
+
+section:nth-child(2) .eyes::before,
+section:nth-child(2) .eyes::after {
+  background: #ff0;
+  clip-path: polygon(0 20%, 100% 50%, 100% 100%, 0 100%);
+}
+
+section:nth-child(2) .eyes::after {
+  scale: -1 1;
+}
+
+section:nth-child(2) .mouth {
+  aspect-ratio: 2.75;
+  background: #f55;
+  rotate: 5deg;
+  clip-path: polygon(
+    0 0,
+    12% 0,
+    25% 50%,
+    37% 0,
+    63% 0,
+    75% 45%,
+    88% 0,
+    100% 0,
+    100% 100%,
+    0 100%
+  );
+}
+
+.mouth {
+  width: 21%;
+  aspect-ratio: 2;
+  border-radius: 50% / 0 0 100% 100%;
+  background: red;
+  background: radial-gradient(80% 100% at 50% 100%, #f99 40%, #d44 0);
+  position: absolute;
+  top: 65%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.eyes {
+  position: absolute;
+  width: 50%;
+  height: 20%;
+  top: 45%;
+  left: 50%;
+  translate: -50% -50%;
+  display: flex;
+  justify-content: space-between;
+}
+
+.eyes::before,
+.eyes::after {
+  content: "";
+  background: #fff;
+  background: radial-gradient(
+    circle at 35% 35%,
+    #fff 20%,
+    #000 calc(20% + 1px)
+  );
+  border-radius: 50%;
+  height: 100%;
+  width: auto;
+  aspect-ratio: 1;
+}
+
+button {
+  padding: 15px 30px;
+  background-color: transparent;
+  border: 2px solid #fff;
+  border-radius: 5px;
+  cursor: pointer;
+  box-shadow: #bbff00 5px 5px 5px 0px;
+  transition: all ease 0.5s;
+  font-size: 25px;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+
+button:hover {
+  color: transparent;
+}
+
+button::after {
+  content: "Don’t Blink :)";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, 50%);
+  opacity: 0;
+  color: #bbff00;
+  transition: all 0.4s ease;
+  white-space: nowrap;
+}
+
+button:hover::after {
+  opacity: 1;
+  transform: translate(-50%, -50%);
+}
+
+/* When hovering over the button */
+button:hover ~ article section:nth-child(1) {
+  display: none;
+}
+
+button:hover ~ article section:nth-child(2) {
+  display: block;
+}
+
+main {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+}
+
+#my-game {
+  inset: 0;
+  display: none;
+  position: fixed;
+  background-color: #212534;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+}
+
+.active {
+  display: flex !important;
+}
+
+#mycanvas {
+  width: 800px;
+  height: 500px;
+  z-index: 100;
+  border: 5px solid;
+  border-radius: 5px;
+  box-shadow: #002a68 0px 0px 13px 0px, #4e00c2 0px 0px 20px 15px;
+  animation: borderShadow 3s linear infinite forwards;
+}
+
+@keyframes borderShadow {
+  0% {
+    border-color: #5ddcff #125fd2 #125fd2 #125fd2;
+    box-shadow: #c9deff 6px -6px 15px 10px, #002a68 0px 0px 13px 0px,
+      #4e00c2 0px 0px 20px 15px;
+  }
+  25% {
+    border-color: #125fd2 #5ddcff #125fd2 #125fd2;
+    box-shadow: #c9deff 6px 6px 15px 10px, #002a68 0px 0px 13px 0px,
+      #4e00c2 0px 0px 20px 15px;
+  }
+  50% {
+    border-color: #125fd2 #125fd2 #5ddcff #125fd2;
+    box-shadow: #c9deff -6px 6px 15px 10px, #002a68 0px 0px 13px 0px,
+      #4e00c2 0px 0px 20px 15px;
+  }
+  75% {
+    border-color: #125fd2 #125fd2 #125fd2 #5ddcff;
+    box-shadow: #c9deff -6px -6px 15px 10px, #002a68 0px 0px 13px 0px,
+      #4e00c2 0px 0px 20px 15px;
+  }
+  100% {
+    border-color: #5ddcff #125fd2 #125fd2 #125fd2;
+    box-shadow: #c9deff 6px -6px 15px 10px, #002a68 0px 0px 13px 0px,
+      #4e00c2 0px 0px 20px 15px;
+  }
+}
