@@ -2,38 +2,45 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>projectile motion game</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>projectile motion game</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-    <main>
-        <div class="title">
-            <h1>Angle Attack</h1>
+  <main>
+    <div class="title">
+      <h1>Angle Attack</h1>
+    </div>
+    <button type="button" id="start-btn">
+      Start Game
+    </button>
+    <article>
+      <section>
+        <div class="eyes"></div>
+        <div class="mouth"></div>
+        <div class="css-logo" role="img"></div>
+      </section>
+      <section>
+        <div class="eyes"></div>
+        <div class="mouth"></div>
+        <div class="css-logo" role="img"></div>
+      </section>
+    </article>
+    <div id="my-game">
+      <div class="canvas-wrapper">
+        <div class="score">
+          <span>Score:</span>
+          <span id="scoreValue">0</span>
         </div>
-        <button type="button" id="start-btn">
-            Start Game
-        </button>
-        <article>
-            <section>
-                <div class="eyes"></div>
-                <div class="mouth"></div>
-                <div class="css-logo" role="img"></div>
-            </section>
-            <section>
-                <div class="eyes"></div>
-                <div class="mouth"></div>
-                <div class="css-logo" role="img"></div>
-            </section>
-        </article>
-        <div id="my-game">
-            <canvas id="mycanvas"></canvas>
-        </div>
-    </main>
+        <canvas id="mycanvas" width="900" height="500"></canvas>
+        <button class="reset"><img src="assets/reset.png" alt="reset" width="24" height="24"></button>
+      </div>
+    </div>
+  </main>
 
-    <script src="app.js"></script>
+  <script src="app.js"></script>
 </body>
 
 </html>

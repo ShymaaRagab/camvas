@@ -180,7 +180,7 @@ section:nth-child(2) .mouth {
   aspect-ratio: 1;
 }
 
-button {
+#start-btn {
   padding: 15px 30px;
   background-color: transparent;
   border: 2px solid #fff;
@@ -194,11 +194,11 @@ button {
   overflow: hidden;
 }
 
-button:hover {
+#start-btn:hover {
   color: transparent;
 }
 
-button::after {
+#start-btn::after {
   content: "Don’t Blink :)";
   position: absolute;
   top: 50%;
@@ -210,17 +210,17 @@ button::after {
   white-space: nowrap;
 }
 
-button:hover::after {
+#start-btn:hover::after {
   opacity: 1;
   transform: translate(-50%, -50%);
 }
 
 /* When hovering over the button */
-button:hover ~ article section:nth-child(1) {
+#start-btn:hover ~ article section:nth-child(1) {
   display: none;
 }
 
-button:hover ~ article section:nth-child(2) {
+#start-btn:hover ~ article section:nth-child(2) {
   display: block;
 }
 
@@ -245,41 +245,55 @@ main {
 .active {
   display: flex !important;
 }
+.canvas-wrapper {
+  position: relative;
+  display: inline-block;
+}
 
 #mycanvas {
-  width: 800px;
+  width: 1000px;
   height: 500px;
   z-index: 100;
   border: 5px solid;
-  border-radius: 5px;
-  box-shadow: #002a68 0px 0px 13px 0px, #4e00c2 0px 0px 20px 15px;
-  animation: borderShadow 3s linear infinite forwards;
+  border-radius: 15px;
+  display: block;
+  box-shadow: #b9bec4 0px 0px 7px 8px, #534c5f 0px 0px 0px 15px;
+  background: linear-gradient(#8fc0ff, #d0e8ff);
 }
 
-@keyframes borderShadow {
-  0% {
-    border-color: #5ddcff #125fd2 #125fd2 #125fd2;
-    box-shadow: #c9deff 6px -6px 15px 10px, #002a68 0px 0px 13px 0px,
-      #4e00c2 0px 0px 20px 15px;
-  }
-  25% {
-    border-color: #125fd2 #5ddcff #125fd2 #125fd2;
-    box-shadow: #c9deff 6px 6px 15px 10px, #002a68 0px 0px 13px 0px,
-      #4e00c2 0px 0px 20px 15px;
-  }
-  50% {
-    border-color: #125fd2 #125fd2 #5ddcff #125fd2;
-    box-shadow: #c9deff -6px 6px 15px 10px, #002a68 0px 0px 13px 0px,
-      #4e00c2 0px 0px 20px 15px;
-  }
-  75% {
-    border-color: #125fd2 #125fd2 #125fd2 #5ddcff;
-    box-shadow: #c9deff -6px -6px 15px 10px, #002a68 0px 0px 13px 0px,
-      #4e00c2 0px 0px 20px 15px;
-  }
-  100% {
-    border-color: #5ddcff #125fd2 #125fd2 #125fd2;
-    box-shadow: #c9deff 6px -6px 15px 10px, #002a68 0px 0px 13px 0px,
-      #4e00c2 0px 0px 20px 15px;
-  }
+.reset {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  border: none;
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background-color: #027827;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  opacity: 0.8;
+  transition: opacity 0.3s;
+}
+
+.reset:hover {
+  opacity: 1;
+}
+
+.score {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background-color: #80b5fb;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  opacity: 0.8;
+  font-size: 18px;
+  color: #000;
+  font-weight: 600;
 }
