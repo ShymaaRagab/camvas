@@ -1,21 +1,79 @@
 /**
  * radians = degrees * (Math.PI / 180);
- *
+ * Physics Engines: Matter.js, Planck.js, Box2D
+ * Canvas Libraries: Fabric.js, Konva.js, Paper.js
+ * Game Frameworks: Phaser.js, PixiJS
  */
 const canvas = document.getElementById("mycanvas");
 const ctx = canvas.getContext("2d");
+const resetBtn = document.querySelector(".reset");
+const go_btn = document.querySelector(".go-btn");
+const defaultControls = document.querySelector(".reset-btn");
+
+const angleInput = document.getElementById("angle");
+const forceInput = document.getElementById("force");
+const angleValue = document.getElementById("angle-value");
+const forceValue = document.getElementById("force-value");
+
+let x = 500;
+let y = 70;
+let radius = 20;
+let v = Number(forceInput.value) / 3;
+let angle = (angleInput.value * Math.PI) / 180;
+let vx = v * Math.cos(angle);
+let vy = -v * Math.sin(angle);
+let g = 0.5;
+let bounce = 0.7;
+let friction = 0.8;
+
+let animationId;
+let isLaunched = false;
 
 function startGame() {
   document.getElementById("my-game").classList.add("active");
   resetEnvirnoment();
+  draw();
 }
 
 document.getElementById("start-btn").addEventListener("click", startGame);
 
-const resetBtn = document.querySelector(".reset");
+angleInput.addEventListener("input", () => {
+  angleValue.textContent = `${angleInput.value}°`;
+  angle = (angleInput.value * Math.PI) / 180;
+});
+
+forceInput.addEventListener("input", () => {
+  forceValue.textContent = `${forceInput.value} N`;
+  v = Number(forceInput.value) / 3;
+});
 
 resetBtn.addEventListener("click", () => {
+  cancelAnimationFrame(animationId);
+  isLaunched = false;
   resetEnvirnoment();
+  v = 20;
+  angle = (45 * Math.PI) / 180;
+  vx = v * Math.cos(angle);
+  vy = -v * Math.sin(angle);
+  draw();
+});
+
+defaultControls.addEventListener("click", () => {
+  angleInput.value = 45;
+  forceInput.value = 60;
+  angleValue.textContent = `45°`;
+  forceValue.textContent = `60 N`;
+});
+
+go_btn.addEventListener("click", () => {
+  cancelAnimationFrame(animationId);
+  isLaunched = false;
+  resetEnvirnoment();
+  v = Number(forceInput.value) / 3;
+  angle = (angleInput.value * Math.PI) / 180;
+  vx = v * Math.cos(angle);
+  vy = -v * Math.sin(angle);
+  draw();
 });
 
 document.addEventListener("keydown", (e) => {
@@ -23,6 +81,14 @@ document.addEventListener("keydown", (e) => {
     resetEnvirnoment();
   }
 });
+
+function drawBall(x, y, r) {
+  ctx.beginPath();
+  ctx.arc(x, y, r, 0, Math.PI * 2);
+  ctx.fillStyle = "crimson";
+  ctx.fill();
+  ctx.closePath();
+}
 
 function makeHalfCircles(x, y, radius, color = "#fff") {
   ctx.beginPath();
@@ -71,17 +137,6 @@ function resetEnvirnoment() {
   ctx.fillRect(0, 460, 900, 40);
 }
 
-let x = 50;
-let y = 50;
-let v = 20;
-let angle = (45 * Math.PI) / 180; // نحول الزاوية لراديان
-let vx = v * Math.cos(angle);
-let vy = -v * Math.sin(angle); // سالب لأن y بتزيد لتحت
-let g = 0.5;
-let bounce = 0.7;
-let friction = 0.8;
-let radius = 20;
-
 function draw() {
   // clear previous frame
   ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -105,13 +160,7 @@ function draw() {
     vx *= -1; // عكس الاتجاه الأفقي
   }
 
-  // draw moving ball
-  ctx.beginPath();
-  ctx.arc(x, y, radius, 0, Math.PI * 2);
-  ctx.fillStyle = "crimson";
-  ctx.fill();
-  ctx.closePath();
-  requestAnimationFrame(draw);
-}
+  drawBall(x, y, radius);
 
-draw(); // start animation
+  animationId = requestAnimationFrame(draw);
+}

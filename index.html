@@ -11,7 +11,7 @@
 <body>
   <main>
     <div class="title">
-      <h1>Angle Attack</h1>
+      <h1>Angels attack</h1>
     </div>
     <button type="button" id="start-btn">
       Start Game
@@ -36,6 +36,25 @@
         </div>
         <canvas id="mycanvas" width="900" height="500"></canvas>
         <button class="reset"><img src="assets/reset.png" alt="reset" width="24" height="24"></button>
+      </div>
+
+      <div class="controls">
+        <div class="control">
+          <label for="angle">Launch Angle:</label>
+          <input type="range" id="angle" name="angle" min="5" max="180" value="45">
+          <span id="angle-value">45°</span>
+        </div>
+
+        <div class="control">
+          <label for="force">Launch Force:</label>
+          <input type="range" id="force" name="force" min="5" max="100" value="60">
+          <span id="force-value">60 N</span>
+        </div>
+
+        <div class="buttons">
+          <button class="go-btn">Launch</button>
+          <button class="reset-btn">Reset to Default</button>
+        </div>
       </div>
     </div>
   </main>
