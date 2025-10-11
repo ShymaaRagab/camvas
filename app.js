@@ -70,6 +70,8 @@ forceInput.addEventListener("input", () => {
 
 resetBtn.addEventListener("click", () => {
   cancelAnimationFrame(animationId);
+  go_btn.disabled = false;
+  defaultControls.disabled = false;
   tries = 0;
   isLaunched = false;
   x = 200;
