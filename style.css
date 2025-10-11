@@ -241,6 +241,8 @@ main {
   justify-content: center;
   align-items: center;
   gap: 20px;
+  overflow-y: auto;
+  padding: 40px 0;
 }
 
 .active {
@@ -425,4 +427,19 @@ button {
 
 .active-card {
   display: flex;
+}
+
+.game-tries {
+  position: absolute;
+  top: 30px;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.go-btn:disabled,
+.reset-btn:disabled {
+  background: #909090;
+  color: #fff;
+  cursor: not-allowed;
+  opacity: 0.8;
 }

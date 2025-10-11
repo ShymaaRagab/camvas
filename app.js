@@ -1,9 +1,6 @@
 /**
  * radians = degrees * (Math.PI / 180);
  * dist < r1 + r2 => collision
- * Physics Engines: Matter.js, Planck.js, Box2D
- * Canvas Libraries: Fabric.js, Konva.js, Paper.js
- * Game Frameworks: Phaser.js, PixiJS
  */
 const canvas = document.getElementById("mycanvas");
 const ctx = canvas.getContext("2d");
@@ -21,6 +18,9 @@ const highScore = document.getElementById("high-score");
 
 const successCard = document.querySelector(".success-card");
 const loseCard = document.querySelector(".lose-card");
+const gameTries = document.querySelector(".game-tries");
+
+let storageHighScore = Number(localStorage.getItem("highScore")) || 0;
 
 let radius = 20;
 let x = 200;
@@ -41,6 +41,13 @@ let score = 0;
 let tries = 0;
 const maxTries = 3;
 
+const enemies = [
+  { x: 650, y: 380, r: 22, hit: false, color: "#f54e42" },
+  { x: 600, y: 250, r: 20, hit: false, color: "#f54e42" },
+  { x: 850, y: 310, r: 10, hit: false, color: "#f54e42" },
+  { x: 700, y: 400, r: 10, hit: false, color: "#f54e42" },
+];
+
 function startGame() {
   document.getElementById("my-game").classList.add("active");
   x = 200;
@@ -48,6 +55,18 @@ function startGame() {
   showPrediction = true;
   resetEnvirnoment();
   drawBall(x, y, radius);
+  hearts();
+}
+
+function hearts() {
+  // Clear all hearts first
+  gameTries.innerHTML = "";
+
+  for (let i = 0; i < maxTries - tries; i++) {
+    const span = document.createElement("span");
+    span.textContent = "❤️";
+    gameTries.appendChild(span);
+  }
 }
 
 document.getElementById("start-btn").addEventListener("click", startGame);
@@ -71,6 +90,10 @@ forceInput.addEventListener("input", () => {
 resetBtn.addEventListener("click", () => {
   cancelAnimationFrame(animationId);
   go_btn.disabled = false;
+  angleInput.value = 45;
+  forceInput.value = 60;
+  angleValue.textContent = `45°`;
+  forceValue.textContent = `60 N`;
   defaultControls.disabled = false;
   tries = 0;
   isLaunched = false;
@@ -87,6 +110,7 @@ resetBtn.addEventListener("click", () => {
   loseCard.classList.remove("active-card");
   resetEnvirnoment();
   drawBall(x, y, radius);
+  hearts();
 });
 
 defaultControls.addEventListener("click", () => {
@@ -111,6 +135,7 @@ go_btn.addEventListener("click", () => {
 
   tries++;
   console.log("Launched. Tries:", tries);
+  hearts();
 
   // mark launched and clear path
   isLaunched = true;
@@ -165,13 +190,6 @@ function drawClouds() {
   clouds.forEach(([x, y, r]) => makeHalfCircles(x, y, r));
 }
 
-const enemies = [
-  { x: 650, y: 380, r: 22, hit: false, color: "#f54e42" },
-  { x: 600, y: 250, r: 20, hit: false, color: "#f54e42" },
-  { x: 850, y: 310, r: 10, hit: false, color: "#f54e42" },
-  { x: 700, y: 400, r: 10, hit: false, color: "#f54e42" },
-];
-
 function drawEnemies() {
   enemies.forEach((e) => {
     if (!e.hit) drawBall(e.x, e.y, e.r, e.color);
@@ -211,32 +229,24 @@ function checkCollision(ballX, ballY, ballR, enemy) {
 function draw() {
   // clear all frames
   ctx.clearRect(0, 0, canvas.width, canvas.height);
-
   // draw background (clouds, ground, enemies)
   resetEnvirnoment();
-
-  // update position + velocity
   x += vx;
   vy += g;
   y += vy;
-
-  // ====== END OF LAUNCH DETECTION ======
   const stoppedThreshold = 0.5; // speed small enough to consider stopped
-
   // if ball goes out of screen or stops moving
   if (
     y > canvas.height ||
     (Math.abs(vx) < stoppedThreshold && Math.abs(vy) < stoppedThreshold)
   ) {
     isLaunched = false;
-
-    // check lose condition
     if (tries >= maxTries && !allEnemiesHit()) {
       showLoseCard();
     }
   }
 
-  // ====== COLLISION WITH GROUND OR WALLS ======
+  // --------------> COLLISION WITH GROUND OR WALLS <---------------
   if (y + radius > canvas.height - 60) {
     y = canvas.height - 60 - radius;
     vx *= friction;
@@ -247,7 +257,7 @@ function draw() {
     vx *= -1;
   }
 
-  // ====== DRAW TRAIL PATH ======
+  //---------------> DRAW TRAIL PATH <---------------
   path.push({ x, y });
   if (path.length > 200) path.shift();
 
@@ -265,7 +275,6 @@ function draw() {
   enemies.forEach((enemy) => {
     if (!enemy.hit && checkCollision(x, y, radius, enemy)) {
       enemy.hit = true;
-      enemy.color = "#444";
       score += 100;
       scoreValue.textContent = score;
 
@@ -285,7 +294,7 @@ function draw() {
 }
 
 function drawPredictedPath() {
-  const tempX = x; // start position (same as your initial x)
+  const tempX = x;
   const tempY = canvas.height - 60 - radius;
   const tempV = Number(forceInput.value) / 3;
   const tempAngle = (angleInput.value * Math.PI) / 180;
@@ -297,32 +306,35 @@ function drawPredictedPath() {
   let tempPosY = tempY;
 
   ctx.beginPath();
-  ctx.setLineDash([5, 10]); // dashed line pattern
-  ctx.strokeStyle = "#8c7700c6"; // golden prediction path
+  ctx.setLineDash([5, 10]);
+  ctx.strokeStyle = "#8c7700c6";
   ctx.lineWidth = 2;
   ctx.moveTo(tempPosX, tempPosY);
 
   // simulate motion for about 100 frames
   for (let i = 0; i < 100; i++) {
-    tempVy += g; // gravity
+    tempVy += g;
     tempPosX += tempVx;
     tempPosY += tempVy;
 
-    // stop drawing if the ball hits the ground
+    // stop drawing the path if the ball reach the ground
     if (tempPosY + radius > canvas.height - 60) break;
 
     ctx.lineTo(tempPosX, tempPosY);
   }
-
   ctx.stroke();
-  ctx.setLineDash([]); // reset line style
+  ctx.setLineDash([]);
 }
 
 function showSuccessCard() {
   successCard.classList.add("active-card");
   loseCard.classList.remove("active-card");
+    if (score > storageHighScore) {
+    storageHighScore = score;
+    localStorage.setItem("highScore", storageHighScore);
+  }
   finalScore.textContent = `Your Score: ${score}`;
-  highScore.textContent = `High Score: ${score}`;
+  highScore.textContent = `High Score: ${storageHighScore}`;
   go_btn.disabled = true;
   defaultControls.disabled = true;
 }
@@ -330,8 +342,10 @@ function showSuccessCard() {
 function showLoseCard() {
   loseCard.classList.add("active-card");
   successCard.classList.remove("active-card");
-  finalScore.textContent = `Your Score: ${score}`;
-  highScore.textContent = `High Score: ${score}`;
+    if (score > storageHighScore) {
+    storageHighScore = score;
+    localStorage.setItem("highScore", storageHighScore);
+  }
   go_btn.disabled = true;
   defaultControls.disabled = true;
 }

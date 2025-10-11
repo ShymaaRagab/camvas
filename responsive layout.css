@@ -1,0 +1,49 @@
+@media (max-width: 950px) {
+  .title {
+    font-size: 2.5rem;
+  }
+  #mycanvas,
+  .controls {
+    width: 700px;
+  }
+  .canvas-wrapper {
+    margin-top: 160px;
+  }
+  input[type="range"] {
+    min-width: 200px;
+  }
+
+  .lose-card,
+  .success-card {
+    padding: 20px 100px;
+  }
+}
+
+@media (max-width: 750px) {
+  #mycanvas,
+  .controls {
+    width: 450px;
+  }
+  .controls {
+    flex-direction: column;
+  }
+  .canvas-wrapper {
+    margin-top: 180px;
+  }
+  input[type="range"] {
+    min-width: 300px;
+  }
+}
+
+@media (max-width: 480px) {
+  .title {
+    font-size: 2rem;
+  }
+  #mycanvas,
+  .controls {
+    width: 350px;
+  }
+  .controls {
+    flex-direction: column;
+  }
+}
