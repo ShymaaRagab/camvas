@@ -393,3 +393,36 @@ button {
   background: linear-gradient(90deg, #8c8c8c, #606060);
   transform: scale(1.03);
 }
+
+.lose-card,
+.success-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  border: none;
+  padding: 40px 150px;
+  border-radius: 6px;
+  font-size: 20px;
+  font-weight: 700;
+  box-shadow: 2px 2px 4px 0px #595959;
+}
+
+.success-card {
+  background-color: #80b5fbb1;
+  color: #313131;
+}
+
+.lose-card {
+  background-color: #590000e8;
+  color: #ffffff;
+}
+
+.active-card {
+  display: flex;
+}
