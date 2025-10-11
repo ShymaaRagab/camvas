@@ -16,6 +16,8 @@ const forceInput = document.getElementById("force");
 const angleValue = document.getElementById("angle-value");
 const forceValue = document.getElementById("force-value");
 const scoreValue = document.getElementById("score-value");
+const finalScore = document.getElementById("final-score");
+const highScore = document.getElementById("high-score");
 
 const successCard = document.querySelector(".success-card");
 const loseCard = document.querySelector(".lose-card");
@@ -317,9 +319,17 @@ function drawPredictedPath() {
 function showSuccessCard() {
   successCard.classList.add("active-card");
   loseCard.classList.remove("active-card");
+  finalScore.textContent = `Your Score: ${score}`;
+  highScore.textContent = `High Score: ${score}`;
+  go_btn.disabled = true;
+  defaultControls.disabled = true;
 }
 
 function showLoseCard() {
   loseCard.classList.add("active-card");
   successCard.classList.remove("active-card");
+  finalScore.textContent = `Your Score: ${score}`;
+  highScore.textContent = `High Score: ${score}`;
+  go_btn.disabled = true;
+  defaultControls.disabled = true;
 }
